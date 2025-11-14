@@ -16,7 +16,7 @@ class RouteSQL extends Route
 
     public function run( $request, $params )
     {
-        return new RestReponse( $data, "" ) ;
+        return parent::run( $request, $params ) ;
     }   
 }
 
