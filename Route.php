@@ -1,4 +1,7 @@
 <?php 
+use RestReponse ;
+require_once 'RestReponse.php' ;    
+
 
 class Route
 {
@@ -15,9 +18,9 @@ class Route
     {
         if( $this->method === $request->method )
         {
-            return true ;
+            return $this->parse( $request->chemin ) ;
         }
-        return false ;
+        return null ;
     }
 
     public function parse( $chemin)
@@ -48,5 +51,16 @@ class Route
         }
         return $params ;
     }
+
+    public function run( $request, $params )
+    {
+        $data = [ 
+            "route" => $this->chemin, 
+            "method" => $this->method, 
+            "params" => $params ] ;
+            
+        return new RestReponse( $data, "" ) ;
+    }   
+
 }
 ?>
