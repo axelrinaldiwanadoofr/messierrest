@@ -3,10 +3,15 @@
 use Route ;
 use Routeur ;
 require_once 'RestRequest.php' ;
+require_once 'RestReponse.php' ;
 
 $request = RestRequest::createRequest() ;
 
+$reponse = new RestReponse( ["toto","titi"], "Aucune requete recue" ) ;
 
+$reponse->send() ;
+
+/*
 require_once 'Route.php' ;
 /*
 require_once 'Routeur.php' ;
